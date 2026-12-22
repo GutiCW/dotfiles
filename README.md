@@ -3,6 +3,16 @@
 Portable developer tools and configuration for dev containers and other
 development environments.
 
+## Prerequisites
+
+- A POSIX-compatible shell (`sh`)
+- `git`
+- `mise`
+- GNU `stow`
+
+All commands must be available on `PATH`. The target environment must also
+provide a writable `$HOME`.
+
 ## How it works
 
 - **[mise](https://mise.jdx.dev/)** manages developer-tool versions.
