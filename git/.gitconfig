@@ -11,14 +11,19 @@
 	defaultBranch = main
 
 [fetch]
+	# Automatically remove remote-tracking branches removed on the remote.
 	prune = true
 
 [pull]
-	rebase = true
+    # merges: Rebase onto upstream while preserving local merge commits.
+	# in contrast, true: Rebase onto upstream, flattening local merge commits.
+	rebase = merges
 
 [rebase]
-	autoStash = true
+	# Automatically stash changes before rebasing and apply them afterwards.
+	# Disabled to fail fast before rebasing if there are uncommitted changes.
+	autoStash = false
 
 [include]
-	# Include local Git configuration if it exists
+	# Include local Git configuration if it exists.
 	path = ~/.gitconfig.local
