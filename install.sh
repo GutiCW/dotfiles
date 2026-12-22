@@ -26,5 +26,8 @@ install_dotfiles() {
     stow --dir="$dotfiles_dir" --target="$HOME" --restow git
 }
 
+# --------------------
+### Main execution ###
+# --------------------
 check_prerequisites
 install_dotfiles
