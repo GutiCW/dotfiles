@@ -1,0 +1,29 @@
+[user]
+	name = Christian Walch
+	email = chr.walch@gmail.com
+
+[alias]
+	# Clean up local branches that have been removed from the remote.
+	clean-branches = !git fetch -p && git branch -vv | \
+		awk '/: gone]/ && $1 !~ /^[*+]$/ {print $1}' | xargs -r git branch -d
+
+[init]
+	defaultBranch = main
+
+[fetch]
+	# Automatically remove remote-tracking branches removed on the remote.
+	prune = true
+
+[pull]
+    # merges: Rebase onto upstream while preserving local merge commits.
+	# in contrast, true: Rebase onto upstream, flattening local merge commits.
+	rebase = merges
+
+[rebase]
+	# Automatically stash changes before rebasing and apply them afterwards.
+	# Disabled to fail fast before rebasing if there are uncommitted changes.
+	autoStash = false
+
+[include]
+	# Include local Git configuration if it exists.
+	path = ~/.gitconfig.local
