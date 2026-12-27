@@ -13,7 +13,18 @@ truncation_length = 0
 truncate_to_repo = false
 
 [custom.git_context]
-command = "branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || exit 0; git status --porcelain 2>/dev/null | grep -q . && branch=\"$branch*\"; printf '(%s)' \"$branch\""
+command = """
+branch=$(
+    git symbolic-ref --quiet --short HEAD 2>/dev/null ||
+        git rev-parse --short HEAD 2>/dev/null
+) || exit 0
+
+if git status --porcelain 2>/dev/null | grep -q .; then
+    branch="$branch*"
+fi
+
+printf '(%s)' "$branch"
+"""
 format = "[$output]($style)"
 style = "bold purple"
 when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
