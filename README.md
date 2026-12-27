@@ -10,7 +10,6 @@ development environments.
 - `mise`
 - GNU `stow`
 - `zsh`
-- `zsh`
 
 All commands must be available on `PATH`. The target environment must also
 provide a writable `$HOME`.
@@ -21,7 +20,7 @@ provide a writable `$HOME`.
 - **[GNU Stow](https://www.gnu.org/software/stow/)** links each tool's
   configuration into `$HOME`.
 - **[Zsh](https://www.zsh.org/)** is the shared interactive shell.
-- **[Zsh](https://www.zsh.org/)** is the shared interactive shell.
+- **[Starship](https://starship.rs/)** provides the Git-aware shell prompt.
 - `install.sh` is the supported, location-independent entry point.
 
 Each tool has one Stow package whose contents mirror paths relative to
@@ -38,6 +37,9 @@ Each tool has one Stow package whose contents mirror paths relative to
 |           `-- config.toml
 |-- git/
 |   `-- .gitconfig
+|-- starship/
+|   `-- .config/
+|       `-- starship.toml
 |-- zsh/
 |   `-- .zshrc
 `-- <tool>/
@@ -48,7 +50,6 @@ Store only shared, non-secret configuration here.
 
 ## Installation
 
-The dev-container image must provide `git`, `mise`, GNU `stow`, and `zsh`.
 The dev-container image must provide `git`, `mise`, GNU `stow`, and `zsh`.
 `install.sh` validates these prerequisites instead of downloading or
 installing them, keeping startup fast and predictable.
@@ -79,9 +80,12 @@ Consumers follow the checked-out branch without pinning a configuration
 revision. New checkouts use the repository's default branch (`main`). The
 installer stows the selected packages and installs mise-managed tools.
 
-The Zsh configuration activates mise and initializes
+The Zsh configuration activates mise, initializes Starship, and initializes
 [zoxide](https://github.com/ajeetdsouza/zoxide), making its `z` and `zi`
 commands available in new interactive shells.
+
+The prompt shows the user, current directory, Git branch, and a `*` when the
+repository has any tracked or untracked changes.
 
 The managed Git configuration includes `~/.gitconfig.local` last. Use that file
 for your name, email, signing settings, and machine-specific overrides.
