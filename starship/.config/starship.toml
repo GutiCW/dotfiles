@@ -19,7 +19,7 @@ branch=$(
         git rev-parse --short HEAD 2>/dev/null
 ) || exit 0
 
-if git status --porcelain 2>/dev/null | grep -q .; then
+if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
     branch="$branch*"
 fi
 
