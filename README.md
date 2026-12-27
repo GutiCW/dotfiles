@@ -32,6 +32,10 @@ Each tool has one Stow package whose contents mirror paths relative to
 |   `-- .config/
 |       `-- mise/
 |           `-- config.toml
+|-- bash/
+|   `-- .config/
+|       `-- bash/
+|           `-- init.sh
 |-- git/
 |   `-- .gitconfig
 |-- zsh/
@@ -43,10 +47,6 @@ Each tool has one Stow package whose contents mirror paths relative to
 Store only shared, non-secret configuration here.
 
 ## Installation
-
-> [!NOTE]
-> The initial installer manages Git configuration only. Additional tool
-> packages and the mise configuration are planned.
 
 The dev-container image must provide `git`, `mise`, and GNU `stow`.
 `install.sh` validates these prerequisites instead of downloading or
@@ -69,8 +69,13 @@ fi
 "$HOME/.dotfiles/install.sh"
 ```
 
-The installer installs mise-managed tools, stows the selected packages, and
+The installer stows the selected packages, installs mise-managed tools, and
 must remain non-interactive and safe to rerun.
+
+The installer adds an idempotent source line to the existing `~/.bashrc`.
+The shared Bash configuration activates mise and initializes
+[zoxide](https://github.com/ajeetdsouza/zoxide), making its `z` and `zi`
+commands available in new interactive shells.
 
 The managed Git configuration includes `~/.gitconfig.local` last. Use that file
 for your name, email, signing settings, and machine-specific overrides.
@@ -86,4 +91,5 @@ Create one top-level package per tool, mirror paths relative to `$HOME`, add
 its version to mise when applicable, and register it with the installer. Test
 both clean and repeated installation in a disposable environment.
 
-Project-specific dependencies belong in the consuming repository.
+Project-specific dependencies belong in the consuming repository. Shared
+developer tools and their shell initialization belong here.

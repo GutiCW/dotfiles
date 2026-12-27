@@ -23,7 +23,20 @@ check_prerequisites() {
 install_dotfiles() {
     dotfiles_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-    stow --dir="$dotfiles_dir" --target="$HOME" --restow git
+    stow --dir="$dotfiles_dir" --target="$HOME" --restow bash git mise
+    mise install
+}
+
+# Sources the shared interactive-shell setup without replacing $HOME/.bashrc.
+install_bash_setup() {
+    source_line='. "$HOME/.config/bash/init.sh"'
+    bashrc="$HOME/.bashrc"
+
+    if [ -f "$bashrc" ] && grep -Fqx "$source_line" "$bashrc"; then
+        return
+    fi
+
+    printf '\n%s\n' "$source_line" >> "$bashrc"
 }
 
 # --------------------
@@ -31,3 +44,4 @@ install_dotfiles() {
 # --------------------
 check_prerequisites
 install_dotfiles
+install_bash_setup
