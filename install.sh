@@ -43,6 +43,7 @@ bootstrap_dotfiles() {
 check_prerequisites() {
     missing=0
     for command in git mise stow zsh; do
+    for command in git mise stow zsh; do
         if ! command -v "$command" >/dev/null 2>&1; then
             printf 'Missing required command: %s\n' "$command" >&2
             missing=1

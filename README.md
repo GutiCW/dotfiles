@@ -10,6 +10,7 @@ development environments.
 - `mise`
 - GNU `stow`
 - `zsh`
+- `zsh`
 
 All commands must be available on `PATH`. The target environment must also
 provide a writable `$HOME`.
@@ -19,6 +20,7 @@ provide a writable `$HOME`.
 - **[mise](https://mise.jdx.dev/)** manages developer-tool versions.
 - **[GNU Stow](https://www.gnu.org/software/stow/)** links each tool's
   configuration into `$HOME`.
+- **[Zsh](https://www.zsh.org/)** is the shared interactive shell.
 - **[Zsh](https://www.zsh.org/)** is the shared interactive shell.
 - `install.sh` is the supported, location-independent entry point.
 
@@ -47,6 +49,7 @@ Store only shared, non-secret configuration here.
 ## Installation
 
 The dev-container image must provide `git`, `mise`, GNU `stow`, and `zsh`.
+The dev-container image must provide `git`, `mise`, GNU `stow`, and `zsh`.
 `install.sh` validates these prerequisites instead of downloading or
 installing them, keeping startup fast and predictable.
 
@@ -68,6 +71,9 @@ An existing checkout can also be installed directly:
 ```sh
 "$HOME/.dotfiles/install.sh"
 ```
+
+The installer stows the selected packages, installs mise-managed tools, and
+must remain non-interactive and safe to rerun.
 
 Consumers follow the checked-out branch without pinning a configuration
 revision. New checkouts use the repository's default branch (`main`). The
