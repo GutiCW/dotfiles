@@ -1,21 +1,40 @@
+add_newline = false
+command_timeout = 2000
+
 format = "$username:$directory${custom.git_context}$character"
 
 [username]
 show_always = true
 format = "[$user]($style)"
-style_user = "bold cyan"
+style_user = "bold #23c55d"
 
 [directory]
 format = "[$path]($style)"
 style = "bold blue"
-truncation_length = 3
-truncate_to_repo = true
+home_symbol = "~"
+truncation_length = 0
+truncate_to_repo = false
 
 [custom.git_context]
-command = "branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || exit 0; git status --porcelain 2>/dev/null | grep -q . && branch=\"$branch*\"; printf '(%s)' \"$branch\""
+command = """
+[ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" = true ] ||
+    exit 0
+
+branch=$(
+    git symbolic-ref --quiet --short HEAD 2>/dev/null ||
+        git rev-parse --short HEAD 2>/dev/null
+) || exit 0
+
+changes=$(
+    git --no-optional-locks status --porcelain -unormal 2>/dev/null
+)
+[ -n "$changes" ] && branch="$branch*"
+
+printf '(%s)' "$branch"
+"""
 format = "[$output]($style)"
 style = "bold purple"
-when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+when = true
 
 [character]
 success_symbol = "%"

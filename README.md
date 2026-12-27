@@ -84,8 +84,9 @@ The Zsh configuration activates mise, initializes Starship, and initializes
 [zoxide](https://github.com/ajeetdsouza/zoxide), making its `z` and `zi`
 commands available in new interactive shells.
 
-The prompt uses the compact `user:directory(branch*)%` format. A `*` indicates
-that the repository has any tracked or untracked changes.
+The prompt uses the compact `user:~/directory(branch*)%` format. Paths below
+the user's home directory are abbreviated with `~`. A `*` indicates that the
+repository has any tracked or untracked changes.
 
 The managed Git configuration includes `~/.gitconfig.local` last. Use that file
 for your name, email, signing settings, and machine-specific overrides.
