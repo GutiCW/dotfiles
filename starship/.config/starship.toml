@@ -3,13 +3,14 @@ format = "$username:$directory${custom.git_context}$character"
 [username]
 show_always = true
 format = "[$user]($style)"
-style_user = "bold cyan"
+style_user = "bold light_green"
 
 [directory]
 format = "[$path]($style)"
 style = "bold blue"
-truncation_length = 3
-truncate_to_repo = true
+home_symbol = "~"
+truncation_length = 0
+truncate_to_repo = false
 
 [custom.git_context]
 command = "branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || exit 0; git status --porcelain 2>/dev/null | grep -q . && branch=\"$branch*\"; printf '(%s)' \"$branch\""
