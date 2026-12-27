@@ -3,7 +3,7 @@ format = "$username:$directory${custom.git_context}$character"
 [username]
 show_always = true
 format = "[$user]($style)"
-style_user = "bold light_green"
+style_user = "bold #23c55d"
 
 [directory]
 format = "[$path]($style)"
