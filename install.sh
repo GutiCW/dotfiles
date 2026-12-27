@@ -19,6 +19,11 @@ is_dotfiles_checkout() {
         [ -d "$1/zsh" ]
 }
 
+# Checks if the given directory has at least one entry.
+directory_has_entries() {
+    [ -n "$(find "$1" -mindepth 1 -maxdepth 1 -print -quit)" ]
+}
+
 # Bootstraps the dotfiles repository by cloning or updating it as needed.
 bootstrap_dotfiles() {
     if ! command -v git >/dev/null 2>&1; then
@@ -28,10 +33,11 @@ bootstrap_dotfiles() {
 
     if [ -d "$dotfiles_dir/.git" ]; then
         git -C "$dotfiles_dir" pull --ff-only
-    elif [ -e "$dotfiles_dir" ]; then
-        printf 'Cannot install dotfiles: %s exists but is not a Git ' \
+    # Reject existing paths that are not empty directories.
+    elif [ -e "$dotfiles_dir" ] &&
+        { [ ! -d "$dotfiles_dir" ] || directory_has_entries "$dotfiles_dir"; }; then
+        printf 'Cannot install dotfiles: %s exists and is not empty.\n' \
             "$dotfiles_dir" >&2
-        printf 'checkout\n' >&2
         exit 1
     else
         git clone "$dotfiles_repository" "$dotfiles_dir"
