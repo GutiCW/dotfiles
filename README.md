@@ -9,6 +9,7 @@ development environments.
 - `git`
 - `mise`
 - GNU `stow`
+- `zsh`
 
 All commands must be available on `PATH`. The target environment must also
 provide a writable `$HOME`.
@@ -18,6 +19,7 @@ provide a writable `$HOME`.
 - **[mise](https://mise.jdx.dev/)** manages developer-tool versions.
 - **[GNU Stow](https://www.gnu.org/software/stow/)** links each tool's
   configuration into `$HOME`.
+- **[Zsh](https://www.zsh.org/)** is the shared interactive shell.
 - `install.sh` is the supported, location-independent entry point.
 
 Each tool has one Stow package whose contents mirror paths relative to
@@ -44,11 +46,7 @@ Store only shared, non-secret configuration here.
 
 ## Installation
 
-> [!NOTE]
-> The initial installer manages Git configuration only. Additional tool
-> packages and the mise configuration are planned.
-
-The dev-container image must provide `git`, `mise`, and GNU `stow`.
+The dev-container image must provide `git`, `mise`, GNU `stow`, and `zsh`.
 `install.sh` validates these prerequisites instead of downloading or
 installing them, keeping startup fast and predictable.
 
@@ -69,8 +67,12 @@ fi
 "$HOME/.dotfiles/install.sh"
 ```
 
-The installer installs mise-managed tools, stows the selected packages, and
+The installer stows the selected packages, installs mise-managed tools, and
 must remain non-interactive and safe to rerun.
+
+The Zsh configuration activates mise and initializes
+[zoxide](https://github.com/ajeetdsouza/zoxide), making its `z` and `zi`
+commands available in new interactive shells.
 
 The managed Git configuration includes `~/.gitconfig.local` last. Use that file
 for your name, email, signing settings, and machine-specific overrides.
@@ -86,4 +88,5 @@ Create one top-level package per tool, mirror paths relative to `$HOME`, add
 its version to mise when applicable, and register it with the installer. Test
 both clean and repeated installation in a disposable environment.
 
-Project-specific dependencies belong in the consuming repository.
+Project-specific dependencies belong in the consuming repository; shared shell
+configuration belongs here.

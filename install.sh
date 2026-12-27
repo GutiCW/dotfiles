@@ -7,7 +7,7 @@ set -eu
 # Ensures all required commands are installed before proceeding.
 check_prerequisites() {
     missing=0
-    for command in git mise stow; do
+    for command in git mise stow zsh; do
         if ! command -v "$command" >/dev/null 2>&1; then
             printf 'Missing required command: %s\n' "$command" >&2
             missing=1
@@ -23,7 +23,8 @@ check_prerequisites() {
 install_dotfiles() {
     dotfiles_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-    stow --dir="$dotfiles_dir" --target="$HOME" --restow git
+    stow --dir="$dotfiles_dir" --target="$HOME" --restow git mise zsh
+    mise install
 }
 
 # --------------------
