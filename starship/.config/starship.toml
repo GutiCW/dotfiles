@@ -1,26 +1,22 @@
-format = "$username$directory$git_branch${custom.git_dirty}$character"
+format = "$username:$directory${custom.git_context}$character"
 
 [username]
 show_always = true
-format = "[$user]($style) "
+format = "[$user]($style)"
 style_user = "bold cyan"
 
 [directory]
-format = "[$path]($style) "
+format = "[$path]($style)"
 style = "bold blue"
 truncation_length = 3
 truncate_to_repo = true
 
-[git_branch]
-format = "[$branch]($style)"
+[custom.git_context]
+command = "branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || exit 0; git status --porcelain 2>/dev/null | grep -q . && branch=\"$branch*\"; printf '(%s)' \"$branch\""
+format = "[$output]($style)"
 style = "bold purple"
-
-[custom.git_dirty]
-command = "git status --porcelain 2>/dev/null | grep -q . && printf '*' || true"
-format = " [$output]($style)"
-style = "bold red"
 when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
 
 [character]
-success_symbol = " %"
-error_symbol = " [!](bold red)%"
+success_symbol = "%"
+error_symbol = "[!](bold red)%"
