@@ -36,6 +36,11 @@ bootstrap_dotfiles() {
         git clone "$dotfiles_repository" "$dotfiles_dir"
     fi
 
+    if ! is_dotfiles_checkout "$dotfiles_dir"; then
+        printf 'Cannot install dotfiles: %s is not a valid dotfiles checkout\n' \
+            "$dotfiles_dir" >&2
+        exit 1
+    fi
     exec "$dotfiles_dir/install.sh"
 }
 
