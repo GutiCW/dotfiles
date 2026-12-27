@@ -15,6 +15,7 @@ is_dotfiles_checkout() {
         [ -f "$1/install.sh" ] &&
         [ -d "$1/git" ] &&
         [ -d "$1/mise" ] &&
+        [ -d "$1/starship" ] &&
         [ -d "$1/zsh" ]
 }
 
@@ -63,7 +64,7 @@ check_prerequisites() {
 install_dotfiles() {
     checkout_dir=$1
 
-    stow --dir="$checkout_dir" --target="$HOME" --restow git mise zsh
+    stow --dir="$checkout_dir" --target="$HOME" --restow git mise starship zsh
     mise install
 }
 
